@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>NOVA | Главная</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    header {
+      background: #111;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 15px;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .btn {
+      background: #111;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      cursor: pointer;
+      font-size: 14px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: #444;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 15px;
+      border: 1px solid #e0e0e0;
+    }
+
+    .card .img {
+      height: 160px;
+      background: #eee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #aaa;
+      margin-bottom: 12px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <b>NOVA</b>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="login.html">Вход</a>
+      <a href="chat.html">Чат-бот</a>
+    </nav>
+  </header>
+
+  <div class="page">
+    <div style="background:white; padding:40px; border:1px solid #e0e0e0; margin-bottom:25px;">
+      <h1 style="margin-bottom:10px;">Магазин одежды NOVA</h1>
+      <p style="color:#666; margin-bottom:20px;">Новая коллекция весна–лето 2025</p>
+      <a href="login.html" class="btn">Войти</a>
+      <a href="chat.html" class="btn" style="margin-left:10px;">Спросить AI</a>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="img">фото</div><b>Белая рубашка</b>
+        <p style="margin-top:6px;">2 490 ₽</p>
+      </div>
+      <div class="card">
+        <div class="img">фото</div><b>Синие джинсы</b>
+        <p style="margin-top:6px;">3 990 ₽</p>
+      </div>
+      <div class="card">
+        <div class="img">фото</div><b>Чёрное платье</b>
+        <p style="margin-top:6px;">4 500 ₽</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>NOVA | Вход</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    header {
+      background: #111;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 15px;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .btn {
+      background: #111;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      cursor: pointer;
+      font-size: 14px;
+      width: 100%;
+      margin-top: 15px;
+    }
+
+    .btn:hover {
+      background: #444;
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 13px;
+      color: #555;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    .err {
+      color: #c00;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .ok {
+      color: #060;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <b>NOVA</b>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="login.html">Вход</a>
+      <a href="chat.html">Чат-бот</a>
+    </nav>
+  </header>
+
+  <div class="page">
+    <div style="max-width:400px; margin:0 auto; background:white; padding:30px; border:1px solid #e0e0e0;">
+      <h2 style="margin-bottom:5px;">Вход</h2>
+      <p style="color:#888; font-size:13px; margin-bottom:15px;">Введите email и пароль</p>
+
+      <label>Email</label>
+      <input type="text" id="email" placeholder="example@mail.ru">
+
+      <label>Пароль</label>
+      <input type="password" id="password" placeholder="минимум 4 символа">
+
+      <div id="msg"></div>
+      <button class="btn" onclick="login()">Войти</button>
+    </div>
+  </div>
+
+
+  <script>
+    function login() {
+      var email = document.getElementById('email').value;
+      var password = document.getElementById('password').value;
+      var msg = document.getElementById('msg');
+
+      if (!email || !password) { msg.className = 'err'; msg.textContent = 'Заполните все поля'; return; }
+      if (!email.includes('@') || !email.includes('.')) { msg.className = 'err'; msg.textContent = 'Некорректный email'; return; }
+      if (password.length < 4) { msg.className = 'err'; msg.textContent = 'Пароль минимум 4 символа'; return; }
+
+      msg.className = 'ok';
+      msg.textContent = 'Вход выполнен!';
+    }
+  </script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+  <meta charset="UTF-8">
+  <title>NOVA | Чат-бот</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      color: #222;
+    }
+
+    header {
+      background: #111;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav a {
+      color: white;
+      margin-left: 15px;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      text-decoration: underline;
+    }
+
+    .page {
+      max-width: 900px;
+      margin: 30px auto;
+      padding: 0 20px;
+    }
+
+    .btn {
+      background: #111;
+      color: white;
+      border: none;
+      padding: 10px 22px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn:hover {
+      background: #444;
+    }
+
+    .chat-window {
+      height: 400px;
+      overflow-y: auto;
+      border: 1px solid #ddd;
+      padding: 12px;
+      background: white;
+      margin: 15px 0;
+    }
+
+    .msg {
+      margin: 6px 0;
+      padding: 8px 12px;
+      font-size: 14px;
+      max-width: 75%;
+    }
+
+    .msg.user {
+      background: #111;
+      color: white;
+      margin-left: auto;
+    }
+
+    .msg.bot {
+      background: #f0f0f0;
+    }
+
+    .chat-row {
+      display: flex;
+      gap: 10px;
+    }
+
+    .chat-row input {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <b>NOVA</b>
+    <nav>
+      <a href="index.html">Главная</a>
+      <a href="login.html">Вход</a>
+      <a href="chat.html">Чат-бот</a>
+    </nav>
+  </header>
+
+  <div class="page">
+    <h2 style="margin-bottom:5px;">Чат-бот</h2>
+    <p style="color:#888; font-size:13px; margin-bottom:5px;">Задайте любой вопрос</p>
+
+    <div id="chat-window" class="chat-window">
+      <div class="msg bot">Привет! Чем могу помочь?</div>
+    </div>
+
+    <div class="chat-row">
+      <input type="text" id="user-input" placeholder="Сообщение..." onkeydown="if(event.key==='Enter') send()">
+      <button id="send-btn" class="btn" onclick="send()">Отправить</button>
+    </div>
+  </div>
+
+  <script>
+    // Ключ для доступа к API — получить на openrouter.ai → Keys
+    var API_KEY = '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';
+
+    // Какую модель использовать (эта бесплатная)
+    var MODEL = 'nvidia/nemotron-3-super-120b-a12b:free';
+
+    // История диалога — массив сообщений, который отправляется ИИ при каждом запросе.
+    // role: 'system' — это инструкция для ИИ, пользователь её не видит.
+    // ВАЖНО: не называть переменную 'history' — это зарезервированное слово браузера!
+    var chatHistory = [{ role: 'system', content: 'Отвечай на русском языке.' }];
+
+
+    // Функция: добавляет пузырь сообщения в окно чата.
+    // who = 'user' (пользователь) или 'bot' (ИИ)
+    function addMsg(who, text) {
+      var win = document.getElementById('chat-window'); // находим окно чата
+      var div = document.createElement('div');          // создаём новый <div>
+      div.className = 'msg ' + who;                     // class="msg user" или "msg bot"
+      div.textContent = text;                           // вставляем текст
+      win.appendChild(div);                             // добавляем в конец окна
+      win.scrollTop = win.scrollHeight;                 // прокручиваем вниз
+      return div; // возвращаем элемент — нужно чтобы потом заменить "печатает..." на ответ
+    }
+
+
+    // Функция: отправляет запрос к OpenRouter и возвращает ответ ИИ.
+    // msgs — массив сообщений (история диалога)
+    // tries — сколько попыток осталось (при ошибке повторяем)
+    // async означает что функция асинхронная — она ждёт ответа от сервера
+    async function fetchAI(msgs, tries) {
+
+      // fetch — отправляет HTTP-запрос. await — ждём ответа, не идём дальше.
+      var res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+        method: 'POST', // отправляем данные на сервер
+        headers: {
+          'Authorization': 'Bearer ' + API_KEY, // авторизация по ключу
+          'Content-Type': 'application/json'    // говорим что отправляем JSON
+        },
+        // body — тело запроса. JSON.stringify превращает объект в строку JSON.
+        body: JSON.stringify({ model: MODEL, messages: msgs })
+      });
+
+      // Парсим JSON-ответ от сервера
+      var data = await res.json();
+
+      // Если сервер вернул ошибку (например лимит запросов)
+      if (data.error) {
+        if (tries > 1) {
+          // Ждём 3 секунды и пробуем снова (tries - 1 = уменьшаем счётчик попыток)
+          await new Promise(function (r) { setTimeout(r, 3000); });
+          return fetchAI(msgs, tries - 1); // рекурсивный вызов себя
+        }
+        // Попытки закончились — выбрасываем ошибку
+        throw new Error('Модель недоступна. Попробуйте ещё раз.');
+      }
+
+      // Возвращаем текст ответа ИИ из структуры JSON
+      return data.choices[0].message.content;
+    }
+
+
+    // Главная функция: срабатывает при нажатии кнопки "Отправить" или Enter
+    async function send() {
+      var input = document.getElementById('user-input'); // поле ввода
+      var btn = document.getElementById('send-btn');   // кнопка отправки
+      var text = input.value.trim(); // текст из поля (trim убирает пробелы по краям)
+
+      if (!text) return; // если поле пустое — ничего не делаем
+
+      // Добавляем сообщение пользователя в историю и отображаем в чате
+      chatHistory.push({ role: 'user', content: text });
+      addMsg('user', text);
+
+      input.value = '';      // очищаем поле ввода
+      btn.disabled = true;   // блокируем кнопку пока ждём ответ
+
+      // Показываем "печатает..." пока ИИ думает
+      var typing = addMsg('bot', 'печатает...');
+
+      try {
+        // Отправляем всю историю ИИ, ждём ответ (3 попытки при ошибке)
+        var reply = await fetchAI(chatHistory, 3);
+
+        // Сохраняем ответ ИИ в историю для следующих запросов
+        chatHistory.push({ role: 'assistant', content: reply });
+
+        // Заменяем "печатает..." на реальный ответ
+        typing.textContent = reply;
+
+      } catch (e) {
+        // Если все попытки провалились — показываем текст ошибки
+        typing.textContent = e.message;
+      }
+
+      btn.disabled = false; // разблокируем кнопку
+      input.focus();        // возвращаем курсор в поле ввода
+    }
+  </script>
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+1. Общие сведения
+Название проекта: (например, «Сайт-визитка пекарни "Хлеб да соль"»)
+
+Заказчик: (Кто дает задание)
+
+Исполнитель: (Кто делает сайт)
+
+2. Цель и задачи сайта
+Главная цель: (Зачем нужен сайт? Продавать, показывать портфолио, выдавать информацию)
+
+Целевая аудитория: (Для кого сайт? Для женщин 30+, для бизнесменов, для родителей)
+
+3. Тип сайта
+(Выберите одно: Сайт-визитка / Лендинг (одностраничный) / Интернет-магазин / Блог / Портфолио)
+
+4. Структура сайта (страницы)
+Главная
+
+Услуги / Товары
+
+О нас / Компания
+
+Отзывы
+
+Контакты
+
+(Допишите свои разделы)
+
+5. Описание каждой страницы (что на ней должно быть)
+Шапка (на всех страницах): Логотип, меню, телефон, кнопка «Заказать звонок».
+
+Главная: Большая картинка (баннер), краткий текст «Кто мы», 3 главные услуги, отзывы, карта.
+
+Товары/Услуги: Картинка, название, цена, кнопка «Купить/Записаться».
+
+Контакты: Адрес, телефон, email, карта (Яндекс/Google), форма обратной связи.
+
+6. Дизайн
+Цвета: (например, белый + зеленый + серый)
+
+Стиль: (Строгий / Яркий / Минимализм)
+
+Примеры: (Ссылки на 2-3 сайта, которые нравятся по виду)
+
+7. Функции и интерактив (что должно работать)
+Форма «Перезвоните мне» (уходит на почту)
+
+Корзина (если магазин)
+
+Поиск по сайту
+
+Слайдер (листающиеся картинки)
+
+Карта проезда
+
+8. Технические требования
+Язык/платформа: (Tilda / WordPress / Другое)
+
+Адаптивность: (Да — чтобы открывалось на телефонах и планшетах)
+
+Скорость загрузки: (Страницы должны открываться быстрее 3 секунд)
+
+9. Система управления (Админка)
+Сможете ли вы сами добавлять товары/новости? (Да / Нет)
+
+Нужен ли вход по логину и паролю? (Да)
+
+10. Требования к наполнению
+Тексты пишет: (Заказчик / Исполнитель / Вместе)
+
+Картинки берет: (Заказчик / Исполнитель из фотобанков)
+
+Кто будет регистрировать хостинг и домен? (Заказчик / Исполнитель)
